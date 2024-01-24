@@ -123,13 +123,13 @@ article:
     highlight:
         # Code highlight themes
         # https://github.com/highlightjs/highlight.js/tree/master/src/styles
-        theme: atom-one-dark
+        theme: github-dark
         # Show copy code button
         clipboard: true
         # Default folding status of the code blocks. Can be "", "folded", "unfolded"
         fold: unfolded
     # Whether to show estimated article reading time
-    readtime: true
+    readtime: false
     # Whether to show updated time. For "auto", shows article update time only when page.updated is set and it is different from page.date
     update_time: false
     # Article licensing block
@@ -231,12 +231,10 @@ widgets:
             Github:
                 icon: fab fa-github
                 url: 'https://github.com/Molyuu'
-            Mastodon:
-                icon: fab fa-mastodon
-                url: 'https://hub.winslow.cloud/@molyuu/'
-            RSS:
-                icon: fas fa-rss
-                url: /
+            Telegram:
+                icon: fab fa-telegram
+                url: 'https://t.me/Molyuu_Official'
+
     # Table of contents widget configurations
     -
         # Where should the widget be placed, left sidebar or right sidebar
@@ -244,22 +242,6 @@ widgets:
         type: toc
         # Whether to show the index of each heading
         index: true
-    # Recommendation links widget configurations
-    -
-        # Where should the widget be placed, left sidebar or right sidebar
-        position: left
-        type: links
-        # Names and URLs of the sites
-        links:
-            Pivot of Winslow: 'https://winsloweric.com/'
-            Hana's Blog: 'https://blog.crepuscular-aosp.icu/'
-            一刀斩の小窝: 'https://blog.yidaozhan.top'
-            小夏鸢的波子汽水: 'https://me.owo.today/'
-            xtex's Blog: 'https://xtex.exozy.me/'
-            purofle的Blog: 'https://blog.archlinux.tech/'
-            Chi_Tang's Blog: 'https://blog.chitang.dev/'
-            资源管理器博客: 'https://www.zyglq.cn/'
-
     # Categories widget configurations
     -
         # Where should the widget be placed, left sidebar or right sidebar
@@ -337,17 +319,17 @@ plugins:
         web_id: 
     # Alerting users about the use of cookies
     # https://www.osano.com/cookieconsent/
-    cookie_consent:
+    # cookie_consent:
         # The compliance type. Can be "info", "opt-in", or "opt-out"
-        type: info
+        # type: info
         # Theme of the popup. Can be "block", "edgeless", or "classic"
-        theme: edgeless
+        # theme: edgeless
         # Whether the popup should stay static regardless of the page scrolls
-        static: false
+        # static: false
         # Where on the screen the consent popup should display
-        position: bottom-left
+        # position: bottom-left
         # URL to your site's cookie policy
-        policyLink: 'https://www.cookiesandyou.com/'
+        # policyLink: 'https://www.cookiesandyou.com/'
     # Enable the lightGallery and Justified Gallery plugins
     gallery: true
     # Google Analytics plugin settings
