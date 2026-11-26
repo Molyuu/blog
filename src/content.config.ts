@@ -9,14 +9,17 @@ const blog = defineCollection({
 	schema: ({ image }) =>
 		z.object({
 			title: z.string(),
-			description: z.string(),
 			// Transform string to Date object
 			pubDate: z.coerce.date(),
 			updatedDate: z.coerce.date().optional(),
 			heroImage: z.optional(image()),
-			tags: z.array(z.string()).default([]),
-			category: z.string().optional(),
 		}),
 });
 
-export const collections = { blog };
+// 「最近在做什么」: one file per update, named YYYY-MM.md, containing a Markdown list.
+// The newest is shown on the home page; /now/ lists them all.
+const now = defineCollection({
+	loader: glob({ base: './src/content/now', pattern: '*.md' }),
+});
+
+export const collections = { blog, now };
