@@ -39,13 +39,12 @@ title=${title:-$default}
 title=${title//\\/\\\\}
 title=${title//\"/\\\"}
 
-tz=$(date +%z)
 file="src/content/blog/$slug/index.md"
 mkdir -p "$(dirname "$file")"
 cat > "$file" <<EOF
 ---
 title: "$title"
-pubDate: "$(date +%Y-%m-%dT%H:%M:%S)${tz:0:3}:${tz:3:2}"
+pubDate: "$(date -Iseconds)"
 ---
 
 EOF

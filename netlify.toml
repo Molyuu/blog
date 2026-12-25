@@ -53,9 +53,8 @@
   to = "/"
   status = 301
 
-# Tools that fetch /favicon.ico directly (feed readers, bookmarks) get the
-# GitHub avatar too. 302 so a new avatar shows up without stale caches.
+# The GitHub avatar, proxied because githubusercontent.com can be blocked in China.
 [[redirects]]
   from = "/favicon.ico"
   to = "https://avatars.githubusercontent.com/u/102394810?s=64"
-  status = 302
+  status = 200

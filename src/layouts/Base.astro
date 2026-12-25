@@ -1,7 +1,6 @@
 ---
 import '../styles/global.css';
 import { SITE_TITLE } from '../consts';
-import { isoDate } from '../utils/date';
 
 interface Props {
 	/** Left out on the home page, which uses the site name. */
@@ -10,8 +9,7 @@ interface Props {
 }
 
 const { title, description } = Astro.props;
-const url = new URL(Astro.url.pathname, Astro.site);
-// GitHub avatar, so changing it there changes the site icon too.
+// GitHub avatar, so changing it there changes it here too. /favicon.ico is in netlify.toml.
 const avatar = 'https://avatars.githubusercontent.com/u/102394810';
 ---
 
@@ -22,15 +20,14 @@ const avatar = 'https://avatars.githubusercontent.com/u/102394810';
 		<meta name="viewport" content="width=device-width,initial-scale=1" />
 		<title>{title ? `${title} · ${SITE_TITLE}` : SITE_TITLE}</title>
 		<meta name="description" content={description} />
-		<link rel="canonical" href={url} />
-		<link rel="icon" href={`${avatar}?s=64`} />
+		<link rel="canonical" href={Astro.url} />
 		<link rel="apple-touch-icon" href={`${avatar}?s=180`} />
 		<link rel="sitemap" href="/sitemap-index.xml" />
 		<link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href="/rss.xml" />
 
 		<!-- Link previews -->
 		<meta property="og:type" content={title ? 'article' : 'website'} />
-		<meta property="og:url" content={url} />
+		<meta property="og:url" content={Astro.url} />
 		<meta property="og:title" content={title ?? SITE_TITLE} />
 		<meta property="og:description" content={description} />
 		<meta property="og:image" content={`${avatar}?s=630`} />
@@ -41,7 +38,7 @@ const avatar = 'https://avatars.githubusercontent.com/u/102394810';
 			<slot />
 		</main>
 		<footer>
-			&copy; {isoDate(new Date()).slice(0, 4)} Molyuu ·{' '}
+			&copy; Molyuu ·{' '}
 			<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> ·{' '}
 			<a href="https://github.com/Molyuu">GitHub</a> ·{' '}
 			<a href="mailto:i@molyuu.com">i@molyuu.com</a>

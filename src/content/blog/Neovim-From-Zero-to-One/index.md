@@ -78,7 +78,7 @@ vim.opt.smartcase = true            -- 输入大写字母时, 大小写敏感
 接着编辑 `init.lua`, 导入 `lua/options.lua`
 
 ```lua
-require(options)
+require('options')
 ```
 ### Key Mappings
 

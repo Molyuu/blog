@@ -12,12 +12,12 @@
 ## 写文章
 
 ```bash
-scripts/new.sh                # 逐项询问，slug 必填，其余回车跳过
-scripts/new.sh Hello-World    # 只给 slug，再询问其余各项
+scripts/new.sh                       # 询问 slug 和标题
+scripts/new.sh Hello-World           # 只询问标题
 scripts/new.sh Hello-World -t 标题   # 不询问，直接生成
 ```
 
-会生成 `src/content/blog/<slug>/index.md` 并填好下面的 frontmatter，`pubDate` 取当前时间。标题没填就用 slug。也可以手动新建。网址是文件夹名转成小写，如 `Hello-World` → `/blog/hello-world/`；slug 只能用字母、数字、`-` 和 `_`，脚本会去掉其他字符。图片放在同一个文件夹里，用 `./xxx.png` 引用。
+会生成 `src/content/blog/<slug>/index.md` 并填好下面的 frontmatter，`pubDate` 取当前时间。标题没填就用 slug（`-` 和 `_` 换成空格）。也可以手动新建。网址是文件夹名转成小写，如 `Hello-World` → `/blog/hello-world/`；slug 只能用字母、数字、`-` 和 `_`，脚本会去掉其他字符。图片放在同一个文件夹里，用 `./xxx.png` 引用。
 
 ```markdown
 ---
@@ -33,4 +33,4 @@ pubDate: "2026-11-25T20:00:00+08:00"
 
 ## 发布
 
-本地预览用 `astro dev --background`（`astro dev stop` 停止），确认后推送到 `astro` 分支，Netlify 会自动部署。
+本地预览用 `npx astro dev --background`（`npx astro dev stop` 停止），确认后推送到 `astro` 分支，Netlify 会自动部署。

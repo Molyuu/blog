@@ -104,23 +104,22 @@ pre,
 table {
 	display: block;
 	overflow-x: auto;
+	line-height: 1.6;
 }
 
 code {
-	font-family: Menlo, monospace;
+	font-family: Menlo, Consolas, monospace;
 	font-size: 0.85em;
 }
 
 pre {
 	padding: 1rem;
-	line-height: 1.6;
 	background: #f6f6f6;
 }
 
 table {
 	margin: 1.4em 0;
 	border-collapse: collapse;
-	line-height: 1.6;
 }
 
 th,
@@ -130,13 +129,11 @@ td {
 	vertical-align: top;
 }
 
-th:first-child,
-td:first-child {
+tr > :first-child {
 	padding-left: 0;
 }
 
-th:last-child,
-td:last-child {
+tr > :last-child {
 	padding-right: 0;
 }
 
