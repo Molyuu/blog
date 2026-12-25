@@ -1,7 +1,7 @@
 ---
-import FormattedDate from '../components/FormattedDate.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 import Base from '../layouts/Base.astro';
+import { isoDate } from '../utils/date';
 import { getPosts } from '../utils/posts';
 
 const posts = await getPosts();
@@ -14,7 +14,7 @@ const posts = await getPosts();
 		{posts.map((post) => (
 			<li>
 				<a href={`/blog/${post.id}/`}>{post.data.title}</a>
-				<FormattedDate date={post.data.pubDate} />
+				<time>{isoDate(post.data.pubDate)}</time>
 			</li>
 		))}
 	</ul>

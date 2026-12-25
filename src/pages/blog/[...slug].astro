@@ -1,8 +1,8 @@
 ---
 import { render } from 'astro:content';
-import FormattedDate from '../../components/FormattedDate.astro';
 import { SITE_TITLE } from '../../consts';
 import Base from '../../layouts/Base.astro';
+import { isoDate } from '../../utils/date';
 import { getExcerpt, getPosts } from '../../utils/posts';
 
 export async function getStaticPaths() {
@@ -18,7 +18,7 @@ const { Content } = await render(post);
 	<p><a href="/">{SITE_TITLE}</a></p>
 	<article>
 		<h1>{title}</h1>
-		<p><FormattedDate date={pubDate} /></p>
+		<p><time>{isoDate(pubDate)}</time></p>
 		<Content />
 	</article>
 </Base>

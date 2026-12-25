@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
-import Footer from '../components/Footer.astro';
 import { SITE_TITLE } from '../consts';
+import { isoDate } from '../utils/date';
 
 interface Props {
 	/** Left out on the home page, which uses the site name. */
@@ -40,6 +40,11 @@ const avatar = 'https://avatars.githubusercontent.com/u/102394810';
 		<main>
 			<slot />
 		</main>
-		<Footer />
+		<footer>
+			&copy; {isoDate(new Date()).slice(0, 4)} Molyuu ·{' '}
+			<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> ·{' '}
+			<a href="https://github.com/Molyuu">GitHub</a> ·{' '}
+			<a href="mailto:i@molyuu.com">i@molyuu.com</a>
+		</footer>
 	</body>
 </html>
