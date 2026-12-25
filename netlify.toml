@@ -32,10 +32,25 @@
   to = "/blog/molyuu-disorder/"
   status = 301
 
-# Category pages were removed; send old links to the full post list.
+# Pages that were removed; the home page lists every post.
 [[redirects]]
   from = "/category/*"
-  to = "/blog/"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/now/"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/about/"
+  to = "/"
   status = 301
 
 # Tools that fetch /favicon.ico directly (feed readers, bookmarks) get the

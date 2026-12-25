@@ -1,220 +1,169 @@
-/*
-  Plain-text theme. Values come from docs/redesign/home.html and post.html.
-  `--font-mono` is defined by Astro's <Font> component (IBM Plex Mono).
- */
-
 :root {
-	--bg: #fbfbf7;
-	--text: #1c1c1a;
-	--muted: #66665f;
-	--faint: #9a9a92;
-	--link: #1d3fa8;
-	--link-hover: #0d2470;
-	--rule: #b8b8ae;
-	--code-bg: #eeeee6;
-	--pre-bg: #f0f0e8;
-	--pre-border: #dcdcd2;
-	--quote-rule: #c9c9bf;
-	--quote-text: #4a4a44;
-	--font-serif: 'Songti SC', 'Noto Serif SC', 'SimSun', serif;
+	color-scheme: light;
 }
 
 body {
-	margin: 0;
-	background: var(--bg);
-	color: var(--text);
-	font-family: var(--font-serif);
-	font-size: 17px;
-	line-height: 1.85;
+	max-width: 36rem;
+	margin: 0 auto;
+	padding: 4rem 1.5rem;
+	font: 17px/1.8 system-ui, sans-serif;
+	color: #1a1a1a;
+	background: #fff;
 	overflow-wrap: break-word;
 	-webkit-text-size-adjust: 100%;
-	text-size-adjust: 100%;
 }
 
-p,
-ul,
-ol,
-dl,
 h1,
 h2,
 h3,
-h4,
-h5,
-h6,
-blockquote,
-pre,
-figure,
-table {
-	margin: 0;
-}
-
-h1 {
-	font-size: 28px;
-	font-weight: 700;
+h4 {
+	font-weight: 600;
 	line-height: 1.4;
 }
 
-h2,
-h3,
-h4,
-h5,
-h6 {
-	font-size: 17px;
-	font-weight: 700;
-	line-height: 1.6;
+h1 {
+	margin: 0 0 0.25rem;
+	font-size: 1.5rem;
+}
+
+h2 {
+	margin: 2.2em 0 0.6em;
+	font-size: 1.25em;
+}
+
+h3 {
+	margin: 1.8em 0 0.55em;
+	font-size: 1.1em;
+}
+
+h4 {
+	margin: 1.6em 0 0.45em;
+	font-size: 1em;
+	color: #666;
 }
 
 a {
-	color: var(--link);
-	text-underline-offset: 3px;
+	color: inherit;
+	text-decoration: underline #bbb 1px;
+	text-underline-offset: 0.25em;
 }
+
 a:hover {
-	color: var(--link-hover);
+	text-decoration-color: currentColor;
 }
 
-hr {
-	margin: 0;
-	border: 0;
-	border-top: 1px dashed var(--rule);
+time {
+	font-size: 0.85rem;
+	font-variant-numeric: tabular-nums;
+	color: #888;
 }
 
-code,
-kbd,
-samp {
-	font-family: var(--font-mono);
+/* The intro on the home page, and the link back to it on a post. */
+main > p {
+	margin: 0 0 3rem;
+	color: #888;
 }
 
-code {
-	font-size: 0.88em; /* 15px in 17px body text */
-	background: var(--code-bg);
-	padding: 1px 5px;
-}
-
-pre {
-	padding: 16px 18px;
-	background: var(--pre-bg);
-	border: 1px solid var(--pre-border);
-	overflow-x: auto;
-	font-family: var(--font-mono);
-	font-size: 14px;
-	line-height: 1.7;
-}
-pre code {
-	font-size: inherit;
-	background: none;
+.posts {
 	padding: 0;
+	list-style: none;
 }
 
-blockquote {
-	padding: 2px 0 2px 18px;
-	border-left: 2px solid var(--quote-rule);
-	color: var(--quote-text);
+.posts li {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 1.5rem;
+	margin: 0.7rem 0;
+}
+
+.posts a:not(:hover) {
+	text-decoration: none;
+}
+
+.posts time {
+	flex: none;
+}
+
+article > p {
+	margin: 1.4em 0;
+	white-space: pre-line; /* a single line break in Markdown stays a line break */
+}
+
+article > h1 + p {
+	margin: 0 0 2.5rem;
+}
+
+article > :is(h2, h3, h4) + * {
+	margin-top: 0;
 }
 
 img {
+	display: block;
 	max-width: 100%;
 	height: auto;
 }
 
+/* Wide code and tables scroll inside the column. */
+pre,
 table {
 	display: block;
 	max-width: 100%;
 	overflow-x: auto;
-	border-collapse: collapse;
 }
+
+code {
+	font-family: Menlo, monospace;
+	font-size: 0.85em;
+}
+
+pre {
+	padding: 1rem;
+	line-height: 1.6;
+	background: #f6f6f6;
+}
+
+table {
+	margin: 1.4em 0;
+	border-collapse: collapse;
+	line-height: 1.6;
+}
+
 th,
 td {
-	padding: 4px 12px;
-	border: 1px solid var(--pre-border);
+	padding: 0.45em 0.75em;
+	border-bottom: 1px solid #eee;
+	vertical-align: top;
+}
+
+th:first-child,
+td:first-child {
+	padding-left: 0;
+}
+
+th:last-child,
+td:last-child {
+	padding-right: 0;
+}
+
+th {
+	font-weight: 600;
+	border-bottom-color: #ddd;
+}
+
+th:not([align]) {
 	text-align: left;
 }
 
-/* ---- Page skeleton ---- */
-
-.page {
-	--gap: 32px;
-	max-width: 660px;
-	margin-inline: auto;
-	padding: 56px clamp(20px, 7vw, 96px) 96px;
+blockquote {
+	margin-inline: 0;
+	padding-left: 1em;
+	border-left: 2px solid #ddd;
+	color: #666;
 }
 
-/* Lists (posts, now) are centred as a block; their rows stay left-aligned. */
-.centered-block {
-	align-self: center;
-	max-width: 100%;
-}
-
-.stack {
-	display: flex;
-	flex-direction: column;
-	gap: var(--gap);
-}
-
-.mono {
-	font-family: var(--font-mono);
-}
-
-.muted {
-	color: var(--muted);
-}
-
-/* Title block on every page except the home page: h1 + monospace meta line. */
-.page-header {
-	display: flex;
-	flex-direction: column;
-	gap: 10px;
-	text-align: center;
-}
-.page-header h1 {
-	line-height: 1.45;
-}
-.page-header .meta {
-	font-family: var(--font-mono);
-	font-size: 13px;
-	color: var(--muted);
-}
-
-/* 「最近在做什么」 entries (src/content/now/*.md) */
-.now-list ul {
-	padding-left: 1.4em;
-	display: flex;
-	flex-direction: column;
-	gap: 2px;
-}
-.now-list > * + * {
-	margin-top: 8px;
-}
-
-/* ---- Article body (Markdown output) ---- */
-
-.prose {
-	line-height: 1.9;
-}
-.prose > * + * {
-	margin-top: 20px;
-}
-.prose > h2 {
-	font-size: 20px;
-	line-height: 1.5;
-}
-.prose > * + h2 {
-	margin-top: 32px;
-}
-.prose > * + h3,
-.prose > * + h4 {
-	margin-top: 28px;
-}
-.prose img {
-	display: block;
-	margin-inline: auto;
-}
-.prose ul,
-.prose ol {
-	padding-left: 1.4em;
-}
-.prose li > * + * {
-	margin-top: 8px;
-}
-.prose blockquote > * + * {
-	margin-top: 12px;
+footer {
+	margin-top: 5rem;
+	font-size: 0.8rem;
+	color: #888;
 }

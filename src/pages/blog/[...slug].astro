@@ -1,28 +1,24 @@
 ---
 import { render } from 'astro:content';
-import BlogPost from '../../layouts/BlogPost.astro';
-import { countWords, getPosts, type Neighbor, type Post } from '../../utils/posts';
+import FormattedDate from '../../components/FormattedDate.astro';
+import { SITE_TITLE } from '../../consts';
+import Base from '../../layouts/Base.astro';
+import { getExcerpt, getPosts } from '../../utils/posts';
 
 export async function getStaticPaths() {
-	const posts = await getPosts(); // newest first
-	const neighbor = (post?: Post): Neighbor | undefined =>
-		post && { id: post.id, title: post.data.title };
-	return posts.map((post, i) => ({
-		params: { slug: post.id },
-		props: { post, newer: neighbor(posts[i - 1]), older: neighbor(posts[i + 1]) },
-	}));
+	return (await getPosts()).map((post) => ({ params: { slug: post.id }, props: { post } }));
 }
 
-interface Props {
-	post: Post;
-	newer?: Neighbor;
-	older?: Neighbor;
-}
-
-const { post, newer, older } = Astro.props;
+const { post } = Astro.props;
+const { title, pubDate } = post.data;
 const { Content } = await render(post);
 ---
 
-<BlogPost {...post.data} words={countWords(post.body ?? '')} newer={newer} older={older}>
-	<Content />
-</BlogPost>
+<Base title={title} description={getExcerpt(post.body)}>
+	<p><a href="/">{SITE_TITLE}</a></p>
+	<article>
+		<h1>{title}</h1>
+		<p><FormattedDate date={pubDate} /></p>
+		<Content />
+	</article>
+</Base>

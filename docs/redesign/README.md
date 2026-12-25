@@ -87,5 +87,5 @@
 - 文章元信息行是 `YYYY-MM-DD · 约 N 字`，有 `updatedDate` 时再加 `· 更新于 YYYY-MM-DD`；没有设计稿里的分类和「改过 N 次」
 - 页脚默认第一行只有邮箱地址，去掉了设计稿里的「这里没有评论区。想说点什么，写信给我：」。下面是版权一行（`© 年份 Molyuu · CC BY-NC-SA 4.0 · GitHub`）和「最后修改」一行；首页不显示「最后修改」
 - 文章页底部的页脚第一行换成上一篇 / 下一篇，下面同样有版权和「最后修改」两行；文章页不放邮箱，也没有设计稿里的「读完有想法？写信给我」
-- 设计稿从 Google Fonts 加载 Noto Serif SC 并排在字体栈第一位；网站不加载中文 webfont，宋体按 `'Songti SC', 'Noto Serif SC', 'SimSun', serif` 的顺序取系统字体。所以联网打开设计稿时，字形可能和网站不一样，以网站为准
+- 设计稿从 Google Fonts 加载 Noto Serif SC 并排在字体栈第一位；网站的字体栈是 `'Songti SC', var(--font-cjk-serif)`，有系统宋体就用宋体。iOS 没有宋体，所以 Noto Serif SC 由 Astro 自托管作为后备，按 unicode-range 分片，有宋体的设备不会下载。`@font-face` 规则放在 `/fonts/cjk-serif.css`（`src/pages/fonts/cjk-serif.css.ts`），不内联进每个页面
 - 日期一律按 Asia/Shanghai 格式化，避免 Netlify 用 UTC 构建时日期错一天；字数不算代码块

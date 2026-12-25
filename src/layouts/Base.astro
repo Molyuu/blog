@@ -1,25 +1,45 @@
 ---
-import type { ImageMetadata } from 'astro';
-import BaseHead from '../components/BaseHead.astro';
+import '../styles/global.css';
+import Footer from '../components/Footer.astro';
+import { SITE_TITLE } from '../consts';
 
 interface Props {
-	title: string;
+	/** Left out on the home page, which uses the site name. */
+	title?: string;
 	description?: string;
-	image?: ImageMetadata;
-	class?: string;
 }
 
-const { title, description, image, class: className } = Astro.props;
+const { title, description } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site);
+// GitHub avatar, so changing it there changes the site icon too.
+const avatar = 'https://avatars.githubusercontent.com/u/102394810';
 ---
 
 <!doctype html>
 <html lang="zh-CN">
 	<head>
-		<BaseHead title={title} description={description} image={image} />
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width,initial-scale=1" />
+		<title>{title ? `${title} · ${SITE_TITLE}` : SITE_TITLE}</title>
+		<meta name="description" content={description} />
+		<link rel="canonical" href={url} />
+		<link rel="icon" href={`${avatar}?s=64`} />
+		<link rel="apple-touch-icon" href={`${avatar}?s=180`} />
+		<link rel="sitemap" href="/sitemap-index.xml" />
+		<link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href="/rss.xml" />
+
+		<!-- Link previews -->
+		<meta property="og:type" content={title ? 'article' : 'website'} />
+		<meta property="og:url" content={url} />
+		<meta property="og:title" content={title ?? SITE_TITLE} />
+		<meta property="og:description" content={description} />
+		<meta property="og:image" content={`${avatar}?s=630`} />
+		<meta name="twitter:card" content="summary" />
 	</head>
 	<body>
-		<div class:list={['page', 'stack', className]}>
+		<main>
 			<slot />
-		</div>
+		</main>
+		<Footer />
 	</body>
 </html>

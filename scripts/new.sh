@@ -3,11 +3,10 @@
 #   scripts/new.sh                                     → 逐项询问（slug 必填，其余可留空）
 #   scripts/new.sh <slug>                              → 用这个 slug，再询问其余各项
 #   scripts/new.sh <slug> -t 标题                     → 不询问，直接生成
-#   scripts/new.sh --now                               → src/content/now/YYYY-MM.md
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-usage() { echo '用法：scripts/new.sh [<slug> [-t 标题]] | --now' >&2; exit 1; }
+usage() { echo '用法：scripts/new.sh [<slug> [-t 标题]]' >&2; exit 1; }
 fail() { echo "$1" >&2; exit 1; }
 
 # Keep only characters that survive into the URL; Astro drops the rest anyway (Hello-World! → hello-world).
@@ -27,7 +26,7 @@ ask_rest() {
 	read -r -e -p "标题 [$(printf '%s' "$slug" | tr '_-' '  ')]: " title
 }
 
-slug="" title="" now=0
+slug="" title=""
 
 if [ $# -eq 0 ]; then
 	echo "新建文章（直接回车表示使用默认值）"
@@ -45,20 +44,10 @@ else
 	while [ $# -gt 0 ]; do
 		case "$1" in
 			-t|--title)       [ $# -ge 2 ] || usage; title="$2"; shift 2 ;;
-			-n|--now)         now=1; shift ;;
 			-*)               usage ;;
 			*)                [ -z "$slug" ] || usage; slug="$1"; shift ;;
 		esac
 	done
-
-	if [ "$now" = 1 ]; then
-		file="src/content/now/$(date +%Y-%m).md"
-		[ ! -e "$file" ] || fail "已存在：$file"
-		mkdir -p "$(dirname "$file")"
-		printf -- '- \n' > "$file"
-		echo "已创建：$file"
-		exit
-	fi
 
 	[ -n "$slug" ] || usage
 	clean_slug "$slug" || exit 1

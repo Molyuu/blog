@@ -21,6 +21,6 @@ Consult these guides before working on related tasks:
 - [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
 - [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
 
-## 博客改版（已完成）
+## 设计
 
-2026-11-25 完成并合并到 `astro`。设计稿和当时的交接说明在 `docs/redesign/`，只作记录，现在以代码为准。改样式或页面结构前，可以先看 `docs/redesign/README.md` 里的设计数值和末尾「实际实现与设计稿的差异」。
+2026-12-25 起只有首页（文章列表）和文章页，样式全在 `src/styles/global.css`。保持简洁：不加页面、深色模式、自定义字体和脚本。`docs/redesign/` 是 11 月旧版的记录，已经不适用。
