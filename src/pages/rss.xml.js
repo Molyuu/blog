@@ -1,6 +1,5 @@
 import rss from '@astrojs/rss';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
-import { getExcerpt, getPosts } from '../utils/posts';
+import { getExcerpt, getPosts, SITE_DESCRIPTION, SITE_TITLE } from '../blog';
 
 export async function GET({ site }) {
 	const posts = await getPosts();

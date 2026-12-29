@@ -1,8 +1,6 @@
 ---
-import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { getPosts, isoDate, SITE_DESCRIPTION, SITE_TITLE } from '../blog';
 import Base from '../layouts/Base.astro';
-import { isoDate } from '../utils/date';
-import { getPosts } from '../utils/posts';
 
 const posts = await getPosts();
 ---

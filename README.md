@@ -11,13 +11,7 @@
 
 ## 写文章
 
-```bash
-scripts/new.sh                       # 询问 slug 和标题
-scripts/new.sh Hello-World           # 只询问标题
-scripts/new.sh Hello-World -t 标题   # 不询问，直接生成
-```
-
-会生成 `src/content/blog/<slug>/index.md` 并填好下面的 frontmatter，`pubDate` 取当前时间。标题没填就用 slug（`-` 和 `_` 换成空格）。也可以手动新建。网址是文件夹名转成小写，如 `Hello-World` → `/blog/hello-world/`；slug 只能用字母、数字、`-` 和 `_`，脚本会去掉其他字符。图片放在同一个文件夹里，用 `./xxx.png` 引用。
+在 `src/content/blog/<slug>/` 下新建 `index.md`，写入 frontmatter 和正文：
 
 ```markdown
 ---
@@ -28,8 +22,9 @@ pubDate: "2026-11-25T20:00:00+08:00"
 正文
 ```
 
-- 必填：`title`、`pubDate`；字段不对会构建失败（见 `src/content.config.ts`）。
-- 没有分类和标签，文章只按时间列出。
+- 网址是文件夹名转成小写，如 `Hello-World` → `/blog/hello-world/`；`<slug>` 仅使用字母、数字、`-` 和 `_`。
+- 图片放在同一文件夹里，用 `./xxx.png` 引用。
+- `title`、`pubDate` 均为必填（见 `src/content.config.ts`）；没有分类和标签，文章按发布时间倒序排列。
 
 ## 发布
 
